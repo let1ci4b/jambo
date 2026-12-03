@@ -58,6 +58,7 @@ export default defineConfig({
         privacidade: resolve(import.meta.dirname, 'privacidade.html'),
         acessibilidade: resolve(import.meta.dirname, 'acessibilidade.html'),
         termos: resolve(import.meta.dirname, 'termos.html'),
+        bio: resolve(import.meta.dirname, 'bio.html'),
         404: resolve(import.meta.dirname, '404.html')
       }
     }

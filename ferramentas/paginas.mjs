@@ -281,7 +281,7 @@ function compartilhar(html, l, pagina, t = {}) {
   const img = base + 'assets/img/compartilhar.jpg';
   const alt = esc(l.compartilharAlt);
   return [
-    pagina === '404.html' ? '' : `<link rel="canonical" href="${base + pagina}">`,
+    ['404.html', 'bio.html'].includes(pagina) ? '' : `<link rel="canonical" href="${base + pagina}">`,
     '<meta property="og:type" content="website">',
     '<meta property="og:locale" content="pt_BR">',
     `<meta property="og:site_name" content="${esc(l.nome)}">`,

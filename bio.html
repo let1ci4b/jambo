@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JAMBO — Açaí &amp; Gelato · links</title>
+<meta name="description" content="Os links da JAMBO: cardápio com pedido pelo WhatsApp, gelato, combos, como chegar e o site completo.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#40204F">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/logo/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<!--@COMPARTILHAR:bio.html-->
+<script>
+  // antes de pintar: JS ligado e as escolhas do menu de acessibilidade (ou "reduzir movimento" do aparelho)
+  (function(){var d=document.documentElement,a={};d.classList.add('js');try{a=JSON.parse(localStorage.getItem('acess')||'{}')}catch(e){}
+  if(a.fs)d.style.setProperty('--fs',a.fs);['contraste','legivel','espaco','links'].forEach(function(k){if(a[k])d.classList.add(k)});
+  if(a.parado)d.classList.add('pausado');if(a.parado||matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('reduzido');})();
+</script>
+<script type="module" src="/src/pagina.js"></script>
+<style>
+/* Página /bio (link da bio do Instagram). Usa só as cores e medidas do site. */
+.bio{min-height:100vh;display:grid;align-content:center;justify-items:center;gap:24px;max-width:540px;margin:0 auto;padding:64px 24px 32px;text-align:center}
+.bio-logo{display:block;width:min(220px,60vw);height:auto}
+.bio-logo svg{display:block;width:100%;height:auto}
+.bio h1{margin:0;font:800 calc(clamp(28px,7vw,38px) * var(--fs,1))/1.1 var(--f-titulo);color:var(--roxo)}
+.bio-frase{margin:0;color:var(--roxo);max-width:34ch;font-size:calc(17px * var(--fs,1));line-height:1.5}
+.bio-links{display:grid;gap:12px;width:100%;list-style:none;padding:0;margin:0}
+.bio-links li{margin:0}
+.bio-link{display:flex;align-items:center;justify-content:center;min-height:56px;padding:12px 20px;border:2px solid var(--roxo);border-radius:var(--r-botao);color:var(--roxo);background:var(--creme);font:600 calc(17px * var(--fs,1))/1.25 var(--f-texto);text-decoration:none;transition:background-color .2s}
+.bio-link:hover{background:var(--creme-hover)}
+.bio-link--principal{background:var(--roxo);color:var(--creme)}
+.bio-link--principal:hover{background:var(--roxo-hover)}
+.bio-link:focus-visible{outline:3px solid var(--roxo);outline-offset:3px}
+.bio-info{margin:0;font-size:calc(15px * var(--fs,1));line-height:1.5;color:var(--roxo)}
+.bio-rodape{max-width:540px;margin:0 auto;padding:0 24px 112px;text-align:center;font-size:calc(14px * var(--fs,1));line-height:1.5;color:var(--roxo)}
+.bio-rodape p{margin:0}
+.bio-rodape p+p{margin-top:8px}
+.bio-rodape a{display:inline-block;padding:10px 4px;color:inherit}
+</style>
+</head>
+<body>
+  <a class="pular-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <main class="bio" id="conteudo" tabindex="-1">
+    <h1><span class="bio-logo"><!--@WORDMARK--></span><span class="so-leitor">JAMBO — Açaí &amp; Gelato</span></h1>
+    <p class="bio-frase"><!--@T:inicio.titulo--></p>
+    <ul class="bio-links">
+      <li><a class="bio-link bio-link--principal" href="/#acai">Ver o cardápio e pedir</a></li>
+      <li><a class="bio-link" href="/#monte">Monte o seu açaí</a></li>
+      <li><a class="bio-link" href="/#gelato">Gelato</a></li>
+      <li><a class="bio-link" href="/#combos">Combos</a></li>
+      <li><a class="bio-link" href="<!--@MAPS_DIR-->" target="_blank" rel="noopener">Como chegar<span class="so-leitor"> (abre o Google Maps)</span></a></li>
+      <li><a class="bio-link" href="/">Ver o site completo</a></li>
+    </ul>
+    <p class="bio-info"><!--@HORARIO_RESUMO--><br><!--@ENDERECO--></p>
+  </main>
+
+  <footer class="bio-rodape">
+    <p>Exemplo fictício de portfólio · imagens ilustrativas geradas por IA</p>
+    <p><a href="/acessibilidade.html">Acessibilidade</a> · <a href="/privacidade.html">Privacidade</a> · <a href="<!--@LETICIA-->">Site por Letícia Beatriz<span class="so-leitor"> (abre o WhatsApp da Letícia)</span></a></p>
+  </footer>
+</body>
+</html>
