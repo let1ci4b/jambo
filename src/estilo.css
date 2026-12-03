@@ -125,6 +125,8 @@ p{margin:0}
 .marca-frase{font-weight:800;font-size:calc(clamp(48px,6.4vw,104px) * var(--fs,1));line-height:.9;letter-spacing:-.025em;max-width:9ch}
 .hero-sub{max-width:38ch;font-size:calc(clamp(17px,1.3vw,20px) * var(--fs,1))}
 .hero-acoes{display:flex;flex-wrap:wrap;gap:var(--e2);margin-top:var(--e1)}
+.hero-info{margin-top:var(--e2);font-size:calc(15px * var(--fs,1));font-weight:600}
+.hero-info a{color:inherit;text-underline-offset:3px}
 .abertura .hero-aviso{position:absolute;right:var(--lado);top:calc(var(--topo) + var(--e2));bottom:auto;z-index:2;margin:0}
 /* antes do mergulho: texto e véu escondidos; depois sobem em sequência */
 .js:not(.reduzido) .abertura:not(.pronto)::after{opacity:0}

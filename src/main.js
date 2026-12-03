@@ -50,6 +50,13 @@ menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.c
 
 // ---------- rodapé: dia de hoje, mapa sob demanda ----------
 const hoje = situacao().dia;
+// 03/12: horário e endereço logo na abertura (a pessoa sabe se está aberto antes de rolar)
+{
+  const s = situacao(), h = loja.horario[hoje], info = $('#hero-info');
+  const hora = x => x.replace(':00', 'h').replace(':', 'h');
+  const quando = s.aberto ? `Aberto agora, até ${hora(h.fecha)}` : (s.texto || 'Fechado agora');
+  if (info) info.innerHTML = `<span>${quando}</span> · <a href="#visite">${loja.rua}, ${loja.bairro}</a>`;
+}
 document.querySelector(`#horario li[data-dia="${hoje}"]`)?.classList.add('hoje');
 $('#ver-mapa').addEventListener('click', e => {
   const f = document.createElement('iframe');
