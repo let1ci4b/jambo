@@ -570,8 +570,23 @@ html.links .rodape-info a,html.links .rodape-final a{text-decoration:underline}
 .pagina h2{font-size:calc(clamp(24px,3vw,32px) * var(--fs,1));margin:var(--e5) 0 var(--e2)}
 .pagina p,.pagina li{margin-bottom:var(--e2)}
 .pagina .topo{background:rgba(245,235,221,.92)}
-.p404{min-height:100svh;display:grid;place-items:center;text-align:center;padding:var(--lado);gap:var(--e3);align-content:center}
-.p404 img{width:min(100%,760px);height:auto;border-radius:var(--r-cartao)}
+/* Página 404: texto à esquerda e foto à direita; no celular, só o texto. Endereços a partir da raiz. */
+.topo > .btn{white-space:nowrap}
+.p404{display:grid;grid-template-columns:1fr;grid-template-areas:"texto";gap:var(--e5);align-items:center;align-content:center;max-width:var(--max);min-height:calc(100svh - 120px);margin:0 auto;padding:calc(var(--topo) + var(--e5)) var(--lado) var(--e7)}
+.p404-texto{grid-area:texto;display:grid;gap:var(--e3);justify-items:start}
+.p404-selo{margin:0;padding:8px 16px;border-radius:var(--r-botao);background:var(--lilas-claro);color:var(--roxo);font:600 calc(14px * var(--fs,1))/1 var(--f-texto);letter-spacing:.02em}
+.p404 h1{margin:0;font:800 calc(clamp(48px,7.2vw,112px) * var(--fs,1))/.9 var(--f-titulo);letter-spacing:-.03em;color:var(--roxo);max-width:9ch}
+.p404-frase{margin:0;max-width:38ch;font-size:calc(clamp(17px,1.4vw,20px) * var(--fs,1));line-height:1.5}
+.p404-acoes{display:flex;flex-wrap:wrap;gap:var(--e2);margin:var(--e1) 0 0}
+.p404-foto{display:none;margin:0}
+.p404-foto img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:var(--r-cartao)}
+@media (min-width:900px){
+  .p404{grid-template-columns:repeat(12,1fr);grid-template-areas:none;gap:var(--e4);padding-top:calc(var(--topo) + var(--e6))}
+  .p404-texto{grid-column:1 / 7;grid-row:1}
+  .p404-foto{display:block;grid-column:7 / 13;grid-row:1}
+  .p404-foto img{aspect-ratio:1/1;object-position:82% 60%;transform:rotate(1.5deg);box-shadow:0 24px 48px -24px rgba(42,18,51,.45)}
+}
+@media (max-width:420px){.p404-acoes .btn{width:100%}}
 
 /* imagens: fade ao carregar (sem pulo: proporção reservada) */
 .js:not(.reduzido) img.carregando{opacity:0}
