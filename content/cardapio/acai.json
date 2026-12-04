@@ -11,7 +11,7 @@
       "ingredientes": [
         "content/ingredientes/banana.json",
         "content/ingredientes/morango.json",
-        "content/ingredientes/kiwi.json",
+        "content/ingredientes/leite-em-po.json",
         "content/ingredientes/granola.json"
       ],
       "precoPromo": 22.9,
