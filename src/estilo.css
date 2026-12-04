@@ -32,7 +32,7 @@ body{margin:0;background:var(--creme);color:var(--roxo);font:400 calc(clamp(16px
 img,svg,canvas{display:block;max-width:100%}
 a{color:inherit}
 button,input,textarea,select{font:inherit;color:inherit}
-::selection{background:var(--lilas);color:var(--roxo)}
+::selection{background:var(--lilas);color:var(--noite)}
 :focus-visible{outline:3px solid var(--roxo);outline-offset:3px}
 .abertura :focus-visible,.monte :focus-visible,.shakes :focus-visible,.combos :focus-visible,.rodape :focus-visible,.carrinho :focus-visible,.menu-celular :focus-visible{outline-color:var(--creme)}
 .armadilha{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
@@ -92,7 +92,7 @@ p{margin:0}
 .topo-acoes{display:flex;align-items:center;gap:var(--e1)}
 .pedir{min-height:44px;padding:0 10px 0 18px;gap:8px;white-space:nowrap}
 .pedir .t-curto{display:none}
-.conta{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 5px;border-radius:999px;background:var(--lilas);color:var(--roxo);font:600 calc(13px * var(--fs,1))/1 var(--f-texto);font-variant-numeric:tabular-nums}
+.conta{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 5px;border-radius:999px;background:var(--lilas);color:var(--noite);font:600 calc(13px * var(--fs,1))/1 var(--f-texto);font-variant-numeric:tabular-nums}
 .conta.pulo{animation:pulo .3s var(--ease)}
 @keyframes pulo{50%{transform:scale(1.25)}}
 .btn-menu{display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:44px;padding:0 12px;border:2px solid var(--roxo);border-radius:var(--r-botao);background:transparent;color:var(--roxo);font:600 calc(15px * var(--fs,1))/1 var(--f-texto);cursor:pointer}
