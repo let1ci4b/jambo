@@ -172,7 +172,7 @@ function horario(l) {
 }
 
 // Horário resumido do rodapé: junta os dias seguidos com o mesmo horário (segunda primeiro).
-function horarioResumo(l) {
+export function horarioResumo(l) {
   const curto = { Domingo: 'Dom.', Segunda: 'Seg.', Terça: 'Ter.', Quarta: 'Qua.', Quinta: 'Qui.', Sexta: 'Sex.', Sábado: 'Sáb.' };
   const faixa = h => h.fechado ? 'fechado' : `${h.abre.replace(':00', 'h')}–${h.fecha.replace(':00', 'h')}`;
   const grupos = [];

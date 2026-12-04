@@ -3,13 +3,15 @@ import { resolve } from 'node:path';
 import fs from 'node:fs';
 import { cuponsDoSite } from './ferramentas/cupons.mjs';
 import { renderizar, tarefasDeImagem } from './ferramentas/paginas.mjs';
+import { gerarCardapioPdf } from './ferramentas/cardapio-pdf.mjs';
 
 // O cardápio (content/*.json) entra no HTML no build: funciona sem JS e o Google lê.
 // Fotos novas enviadas pelo editor viram webp (com corte na proporção do lugar) depois do build.
 let comando = 'build';
+let pastaSaida = 'dist';
 const cardapioNoHtml = {
   name: 'jambo-cardapio-no-html',
-  configResolved(c) { comando = c.command; },
+  configResolved(c) { comando = c.command; pastaSaida = resolve(c.root, c.build.outDir); },
   transformIndexHtml: { order: 'pre', handler: html => renderizar(html, { comando }) },
   // Cupons: o site recebe só a "impressão digital" (hash) de cada código ativo, nunca o código escrito.
   resolveId(id) { if (id === 'virtual:cupons') return '\0virtual:cupons'; },
@@ -31,6 +33,8 @@ const cardapioNoHtml = {
   },
   async closeBundle() {
     if (comando !== 'build') return;
+    // cardápio em PDF (para imprimir ou mandar no WhatsApp), sempre com os preços do editor
+    await gerarCardapioPdf(resolve(pastaSaida, 'cardapio.pdf'));
     if (!tarefasDeImagem.size) return;
     const sharp = (await import('sharp')).default;
     for (const [saida, { origem, largura, altura }] of tarefasDeImagem) {

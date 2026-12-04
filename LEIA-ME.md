@@ -33,3 +33,6 @@ Para ver a versão final (a mesma que vai para o ar): `npm run build` e `npm run
 
 ## Publicar (Cloudflare Pages)
 Repositório no GitHub → Cloudflare Pages → comando de build `npm run build`, pasta de saída `dist`, Node 22. Ligar o Web Analytics no painel do projeto.
+
+## Cardápio em PDF (desde 03/12/2026)
+O build gera `cardapio.pdf` (A4, para imprimir ou mandar no WhatsApp) com os mesmos dados do editor: mudou um preço, o PDF muda na próxima publicação. Código em `ferramentas/cardapio-pdf.mjs`; fontes em `ferramentas/fontes-pdf/` (TTF, porque o gerador não lê bem os .woff2). O PDF é marcado (tagged), com idioma e título, para leitor de tela. Mostra o preço normal: promoções do dia e esgotados ficam só no site. Link na página `/bio`.
