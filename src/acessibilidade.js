@@ -39,9 +39,9 @@ export function iniciarAcessibilidade() {
         <button class="acess-fechar" type="button" aria-label="Fechar opções de acessibilidade"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
       <div class="acess-linha"><span id="acess-rot-texto">Tamanho do texto</span>
         <div class="acess-grupo" role="group" aria-labelledby="acess-rot-texto">
-          <button type="button" data-acao="menor" aria-label="Diminuir texto">A−</button>
+          <button type="button" data-acao="menor" aria-label="A−, diminuir texto">A−</button>
           <output class="acess-valor" aria-live="polite">100%</output>
-          <button type="button" data-acao="maior" aria-label="Aumentar texto">A+</button>
+          <button type="button" data-acao="maior" aria-label="A+, aumentar texto">A+</button>
         </div></div>
       ${OPCOES.map(([k, rot]) => `<button type="button" class="acess-opcao" data-opcao="${k}" aria-pressed="false"><span>${rot}</span><span class="acess-chave" aria-hidden="true"></span></button>`).join('')}
       <p class="acess-nota" id="acess-nota-parado">"Parar animações" recarrega a página.</p>
