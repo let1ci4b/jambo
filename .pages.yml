@@ -368,12 +368,6 @@ content:
         path: content/textos.json
         format: json
         fields:
-          - name: seo
-            label: Busca do Google
-            type: object
-            fields:
-              - { name: titulo, label: Título na busca, type: string, required: true, options: { maxlength: 70 } }
-              - { name: descricao, label: Descrição na busca, type: text, required: true, options: { maxlength: 200 } }
           - name: inicio
             label: Abertura
             type: object

@@ -11,6 +11,7 @@ export function lerJson(rel) {
   try { return { dados: JSON.parse(texto) }; } catch (e) { return { erro: e.message }; }
 }
 
+// A busca do Google (título e descrição) fica em content/seo.json, fora do editor (decidido em 04/12/2026).
 export function lerConteudo() {
   const erros = [];
   const ler = rel => { const r = lerJson(rel); if (r.erro) erros.push({ arquivo: rel, msg: `o arquivo está corrompido (${r.erro})` }); return r.dados ?? {}; };
@@ -18,5 +19,5 @@ export function lerConteudo() {
   const pasta = path.join(raiz, 'content/ingredientes');
   partes.ingredientes = Object.fromEntries(fs.readdirSync(pasta).filter(f => f.endsWith('.json')).sort()
     .map(f => [f.replace(/\.json$/, ''), ler(`content/ingredientes/${f}`)]));
-  return { partes, loja: ler('content/loja.json'), textos: ler('content/textos.json'), promocoes: ler('content/promocoes.json'), cupons: ler('content/cupons.json'), errosDeLeitura: erros };
+  return { partes, loja: ler('content/loja.json'), textos: { ...ler('content/textos.json'), seo: ler('content/seo.json') }, promocoes: ler('content/promocoes.json'), cupons: ler('content/cupons.json'), errosDeLeitura: erros };
 }
